@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>For Cẩm Lii 🤍</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Quicksand', sans-serif;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: translateX(40px);
+      transition: all 1s ease;
+      pointer-events: none;
+    }
+
+    .slide.active {
+      opacity: 1;
+      transform: translateX(0);
+      pointer-events: auto;
+    }
+
+    .glass {
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(20px);
+    }
+
+    .btn {
+      transition: all .3s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(0,0,0,.15);
+    }
+
+    /* Heart animation */
+    .heart {
+      position: fixed;
+      top: -20px;
+      font-size: 14px;
+      animation: fall linear forwards;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 🎵 MUSIC (CHƯA PHÁT KHI LOAD) -->
+  <iframe
+    id="bg-music"
+    width="0"
+    height="0"
+    src="https://www.youtube.com/embed/vxADgU5PYz8?enablejsapi=1&loop=1&playlist=vxADgU5PYz8"
+    frameborder="0"
+    allow="autoplay"
+  ></iframe>
+
+  <!-- SLIDE 1 -->
+  <section class="slide active bg-gradient-to-br from-rose-100 via-pink-100 to-amber-100">
+    <div class="glass rounded-[40px] p-10 max-w-xl text-center shadow-2xl">
+      <div class="text-5xl mb-6">🌷</div>
+      <h1 class="text-4xl text-rose-500 mb-6">Cẩm Lii à</h1>
+
+      <p class="text-lg text-gray-700 mb-4">
+        Anh biết những ngày thực tập mầm non  
+        không hề nhẹ nhàng như người ta nghĩ.
+      </p>
+
+      <p class="text-lg text-gray-700 mb-4">
+        Mệt có, áp lực có,  
+        và đôi khi chỉ muốn được im lặng một chút thôi.
+      </p>
+
+      <p class="text-lg text-gray-700">
+        Nhưng anh thấy hết,  
+        <span class="text-rose-500 font-semibold">mọi cố gắng của em</span>.
+      </p>
+
+      <button onclick="nextSlide()" class="btn mt-10 px-8 py-3 bg-rose-400 text-white rounded-full">
+        Tiếp theo →
+      </button>
+    </div>
+  </section>
+
+  <!-- SLIDE 2 -->
+  <section class="slide bg-gradient-to-br from-pink-100 via-fuchsia-100 to-purple-100">
+    <div class="glass rounded-[40px] p-10 max-w-xl text-center shadow-2xl">
+      <div class="text-5xl mb-6">✨</div>
+      <h1 class="text-4xl text-fuchsia-500 mb-6">Em rất tuyệt</h1>
+
+      <p class="text-lg text-gray-700 mb-4">Em dịu dàng với những đứa trẻ.</p>
+      <p class="text-lg text-gray-700 mb-4">Em kiên nhẫn ngay cả khi em mệt.</p>
+      <p class="text-lg text-gray-700 mb-4">Em vẫn cố gắng khi em yếu lòng.</p>
+
+      <p class="text-lg text-gray-700">
+        <span class="text-fuchsia-500 font-semibold">
+          Em giỏi hơn rất nhiều so với những gì em nghĩ.
+        </span>
+      </p>
+
+      <button onclick="nextSlide()" class="btn mt-10 px-8 py-3 bg-fuchsia-400 text-white rounded-full">
+        Tiếp theo →
+      </button>
+    </div>
+  </section>
+
+  <!-- SLIDE 3 -->
+  <section class="slide bg-gradient-to-br from-purple-100 via-indigo-100 to-blue-100">
+    <div class="glass rounded-[40px] p-10 max-w-xl text-center shadow-2xl">
+      <div class="text-5xl mb-6">🤍</div>
+      <h1 class="text-4xl text-indigo-500 mb-6">Và nhớ nè</h1>
+
+      <p class="text-lg text-gray-700 mb-4">
+        Dù hôm nay có vui hay buồn,
+      </p>
+      <p class="text-lg text-gray-700 mb-4">
+        dù em có mệt hay muốn khóc,
+      </p>
+      <p class="text-lg text-gray-700 mb-6">
+        thì vẫn có một người  
+        <span class="text-indigo-500 font-semibold">
+          luôn ở đây, về phía em.
+        </span>
+      </p>
+
+      <p class="text-lg text-gray-600 mb-8">
+        Người đó là <span class="font-semibold text-indigo-500">Wook - Chính Anh, Tình Yêu Của Em ❤️</span>.
+      </p>
+
+      <button onclick="finalHearts()" class="btn px-8 py-3 bg-indigo-400 text-white rounded-full">
+        Anh luôn ở đây 🤍
+      </button>
+    </div>
+  </section>
+
+  <script>
+    let current = 0;
+    let musicStarted = false;
+
+    const slides = document.querySelectorAll('.slide');
+    const music = document.getElementById('bg-music');
+
+    function nextSlide() {
+      // 🔥 START MUSIC ONLY ON FIRST CLICK
+      if (!musicStarted) {
+        music.src += "&autoplay=1";
+        musicStarted = true;
+      }
+
+      slides[current].classList.remove('active');
+      current++;
+      slides[current].classList.add('active');
+
+      startHearts(800);
+    }
+
+    function createHeart(speed) {
+      const heart = document.createElement('span');
+      heart.className = 'heart';
+      heart.innerText = '❤️';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = Math.random() * 10 + 12 + 'px';
+      heart.style.animationDuration = speed + 'ms';
+
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), speed);
+    }
+
+    function startHearts(interval) {
+      if (window.heartInterval) clearInterval(window.heartInterval);
+      window.heartInterval = setInterval(() => {
+        createHeart(5000);
+      }, interval);
+    }
+
+    function finalHearts() {
+      if (window.heartInterval) clearInterval(window.heartInterval);
+      window.heartInterval = setInterval(() => {
+        createHeart(2500);
+        createHeart(3000);
+        createHeart(2000);
+      }, 200);
+    }
+
+    // Trang đầu tim rơi rất nhẹ
+    startHearts(1200);
+  </script>
+
+</body>
+</html>
